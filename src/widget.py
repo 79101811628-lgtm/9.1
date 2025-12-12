@@ -36,3 +36,12 @@ print(mask_account_card(test5))
 print(mask_account_card(test6))
 print(mask_account_card(test7))
 print(mask_account_card(test8))
+
+
+def get_date(date_str: str) -> str:
+    date = date_str.split("T")[0]
+    year, month, day = date.split("-")
+    return f"{day}.{month}.{year}"
+
+
+print(get_date("2024-03-11T02:26:18.671407"))
