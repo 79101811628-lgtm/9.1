@@ -1,11 +1,38 @@
-def mask_account_card(card):
-    """"""
+from masks import get_mask_card_number
+from masks import get_mask_account
 
-print(Maestro 1596837868705199
-Счет 64686473678894779589
-MasterCard 7158300734726758
-Счет 35383033474447895560
-Visa Classic 6831982476737658
-Visa Platinum 8990922113665229
-Visa Gold 5999414228426353
-Счет 73654108430135874305)
+
+def mask_account_card(account_info: str) -> str:
+    """Функция которая принимает и карту и номер счёта, выдавая маску"""
+
+    parts = account_info.lower().split()
+
+    number_part = parts[-1]
+
+    if parts[0] == "счeт":
+        acount_number = "".join(parts[1:])
+        masks_score = get_mask_card_number(acount_number)
+        return f"счёт {masks_score}"
+    else:
+        card_number = number_part
+        card_name = "".join(parts[:-1])
+        masks_card = get_mask_account(card_number)
+        return f"{card_name} {masks_card}"
+
+
+test1 = "Maestro 1596837868705199"
+test2 = "Счет 64686473678894779589"
+test3 = "MasterCard 7158300734726758"
+test4 = "Счет 35383033474447895560"
+test5 = "Visa Classic 6831982476737658"
+test6 = "Visa Platinum 8990922113665229"
+test7 = "Visa Gold 5999414228426353"
+test8 = "Cчет 73654108430135874305"
+print(mask_account_card(test1))
+print(mask_account_card(test2))
+print(mask_account_card(test3))
+print(mask_account_card(test4))
+print(mask_account_card(test5))
+print(mask_account_card(test6))
+print(mask_account_card(test7))
+print(mask_account_card(test8))
