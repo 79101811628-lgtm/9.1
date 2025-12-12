@@ -11,4 +11,4 @@ def get_mask_account(mask_number: str) -> str:
     return f"**{mask_number[-4:]}"
 
 
-print(get_mask_account("73654108430135874305"))
+print(get_mask_account("7365410 8430135874305"))

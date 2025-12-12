@@ -9,14 +9,14 @@ def mask_account_card(account_info: str) -> str:
 
     number_part = parts[-1]
 
-    if parts[0] == "счeт":
+    if parts[0] == "счет":
         acount_number = "".join(parts[1:])
-        masks_score = get_mask_card_number(acount_number)
-        return f"счёт {masks_score}"
+        masks_score = get_mask_account(acount_number)
+        return f"счет {masks_score}"
     else:
         card_number = number_part
         card_name = "".join(parts[:-1])
-        masks_card = get_mask_account(card_number)
+        masks_card = get_mask_card_number(card_number)
         return f"{card_name} {masks_card}"
 
 
@@ -27,7 +27,7 @@ test4 = "Счет 35383033474447895560"
 test5 = "Visa Classic 6831982476737658"
 test6 = "Visa Platinum 8990922113665229"
 test7 = "Visa Gold 5999414228426353"
-test8 = "Cчет 73654108430135874305"
+test8 = "Счет 73654108430135874305"
 print(mask_account_card(test1))
 print(mask_account_card(test2))
 print(mask_account_card(test3))
